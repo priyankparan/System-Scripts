@@ -263,8 +263,9 @@ if has paccache; then
 fi
 
 case "$PKG_TOOL" in
-    paru)   run_or_warn paru -Sc --noconfirm ;;
-    yay)    run_or_warn yay -Sc --noconfirm ;;
+    # Skip paru/yay -Sc so AUR build directories (e.g., C++ object files) are preserved for incremental builds
+    paru)   ;;
+    yay)    ;;
     pacman) run_or_warn sudo pacman -Sc --noconfirm ;;
 esac
 
